@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberto Watch | Luxury Timepieces</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f1115;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #161920;
+            border-bottom: 1px solid #2a2e39;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #d4af37;
+        }
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.9)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1400&q=80') center/cover;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .hero p {
+            color: #bbb;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #d4af37;
+            color: #0f1115;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+        .products {
+            padding: 60px 8%;
+        }
+        .products h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #d4af37;
+            font-size: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #161920;
+            border: 1px solid #2a2e39;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .price {
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #161920;
+            color: #777;
+            margin-top: 40px;
+            border-top: 1px solid #2a2e39;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ALBERTO WATCH</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#collection">Collection</a>
+            <a href="#about">About</a>
+            <a href="#" id="cart-count">Cart (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Timeless Precision & Luxury</h1>
+        <p>Discover handcrafted Swiss-inspired timepieces engineered for elegance and durability.</p>
+        <a href="#collection" class="btn">Explore Collection</a>
+    </section>
+
+    <section class="products" id="collection">
+        <h2>Featured Watches</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80" alt="Alberto Classic Gold">
+                <h3>Alberto Classic Gold</h3>
+                <p class="price">$299</p>
+                <button class="btn" onclick="addToCart('Alberto Classic Gold')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600&q=80" alt="Alberto Chronograph">
+                <h3>Alberto Chronograph</h3>
+                <p class="price">$349</p>
+                <button class="btn" onclick="addToCart('Alberto Chronograph')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80" alt="Alberto Midnight Black">
+                <h3>Alberto Midnight Black</h3>
+                <p class="price">$279</p>
+                <button class="btn" onclick="addToCart('Alberto Midnight Black')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="about">
+        <p>&copy; 2026 Alberto Watch Co. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cart = 0;
+        function addToCart(watchName) {
+            cart++;
+            document.getElementById('cart-count').innerText = `Cart (${cart})`;
+            alert(watchName + " added to your cart!");
+        }
+    </script>
+
+</body>
+</html>
